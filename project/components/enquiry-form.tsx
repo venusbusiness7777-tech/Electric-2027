@@ -6,8 +6,6 @@ import { enquiryServices, validateEnquiry, type EnquiryErrors, type EnquiryValue
 
 const emptyValues: EnquiryValues = { firstName: '', lastName: '', phone: '', email: '', service: '' }
 
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/panchalviren03@gmail.com'
-
 const inputClass =
   'w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 shadow-sm transition duration-200 focus:border-[#8bc34a] focus:outline-none focus:ring-4 focus:ring-[#8bc34a]/25 aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus:ring-red-600/20'
 
@@ -21,25 +19,17 @@ export function EnquiryForm() {
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    const validationErrors = validateEnquiry(values)
-    setErrors(validationErrors)
-    if (Object.keys(validationErrors).length > 0) {
-      event.preventDefault()
-    }
+    event.preventDefault()
+    setErrors(validateEnquiry(values))
   }
 
   return (
     <form
-      action={FORMSUBMIT_ENDPOINT}
-      method="POST"
       onSubmit={handleSubmit}
       noValidate
       className="corporate-card mt-10 border border-slate-200 p-6 md:p-10"
       aria-labelledby="enquiry-form-title"
     >
-      <input type="hidden" name="_subject" value="New electrical services enquiry" />
-      <input type="hidden" name="_template" value="table" />
-
       <h3 id="enquiry-form-title" className="sr-only">
         Electrical services enquiry form
       </h3>
@@ -139,11 +129,6 @@ export function EnquiryForm() {
             </select>
           </EnquiryField>
         </div>
-      </div>
-
-      <div className="sr-only" aria-hidden="true">
-        <label htmlFor="_honey">Leave this field empty</label>
-        <input id="_honey" name="_honey" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="mt-8 flex justify-start md:justify-end">
