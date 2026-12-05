@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavDropdown, type NavDropdownItem } from '@/components/nav-dropdown'
 import { servicesData } from '@/lib/services-data'
 
@@ -35,6 +35,36 @@ const dropdownItemsByHref: Partial<Record<string, NavDropdownItem[]>> = {
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const { body } = document
+    const scrollY = window.scrollY
+    const previousStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    }
+
+    Object.assign(body.style, { position: 'fixed', top: `-${scrollY}px`, width: '100%', overflow: 'hidden' })
+
+    return () => {
+      Object.assign(body.style, previousStyles)
+      window.scrollTo(0, scrollY)
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsOpen(false)
+    }
+
+    desktopQuery.addEventListener('change', closeOnDesktop)
+    return () => desktopQuery.removeEventListener('change', closeOnDesktop)
+  }, [])
 
   return (
     <header className="corporate-header relative z-30">
@@ -76,7 +106,7 @@ export function Header() {
       </nav>
 
       {isOpen && (
-        <div className="absolute inset-x-0 top-full z-40 border-t border-white/10 bg-[#171727] px-5 py-5 shadow-xl lg:hidden">
+        <div className="fixed inset-x-0 top-[88px] bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-white/10 bg-[#171727] px-5 py-5 shadow-xl lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-1">
             {navLinks.map((link) => {
               if (link.href === '/about') {
