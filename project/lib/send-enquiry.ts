@@ -1,8 +1,6 @@
 import type { EnquiryValues } from '@/lib/enquiry'
 
-const RESEND_ENDPOINT = 'https://api.resend.com/emails'
-const ENQUIRY_RECIPIENT = 'panchalviren03@gmail.com'
-const ENQUIRY_SENDER = 'Omkar Electricals <onboarding@resend.dev>'
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/panchalviren03@gmail.com'
 const ENQUIRY_SUBJECT = 'New Website Enquiry – Omkar Electricals'
 const REQUEST_TIMEOUT_MS = 10_000
 
@@ -16,43 +14,29 @@ function formatSubmittedAt(date: Date) {
   })
 }
 
-function buildEnquiryEmailText(enquiry: EnquiryValues, submittedAt: Date) {
-  return [
-    'New Enquiry Received',
-    '',
-    'Customer Details:',
-    `- Name: ${enquiry.firstName} ${enquiry.lastName}`,
-    `- Phone: +91 ${enquiry.phone}`,
-    `- Email: ${enquiry.email}`,
-    `- Enquiry Service: ${enquiry.service}`,
-    `- Submitted On: ${formatSubmittedAt(submittedAt)}`,
-  ].join('\n')
-}
-
 export async function sendEnquiryEmail(enquiry: EnquiryValues, submittedAt: Date) {
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) {
-    throw new EnquiryDeliveryError('RESEND_API_KEY is not set.')
-  }
-
-  const response = await fetch(RESEND_ENDPOINT, {
+  const response = await fetch(FORMSUBMIT_ENDPOINT, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Accept: 'application/json',
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: ENQUIRY_SENDER,
-      to: [ENQUIRY_RECIPIENT],
-      reply_to: enquiry.email,
-      subject: ENQUIRY_SUBJECT,
-      text: buildEnquiryEmailText(enquiry, submittedAt),
+      _subject: ENQUIRY_SUBJECT,
+      _replyto: enquiry.email,
+      _captcha: 'false',
+      _template: 'table',
+      Name: `${enquiry.firstName} ${enquiry.lastName}`,
+      Phone: `+91 ${enquiry.phone}`,
+      Email: enquiry.email,
+      'Enquiry Service': enquiry.service,
+      'Submitted On': formatSubmittedAt(submittedAt),
     }),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
 
-  if (!response.ok) {
-    const detail = await response.text().catch(() => '')
-    throw new EnquiryDeliveryError(`Resend responded with ${response.status}: ${detail}`)
+  const result = (await response.json().catch(() => null)) as { success?: boolean; message?: string } | null
+  if (!response.ok || !result?.success) {
+    throw new EnquiryDeliveryError(`FormSubmit responded with ${response.status}: ${result?.message ?? 'no details'}`)
   }
 }
