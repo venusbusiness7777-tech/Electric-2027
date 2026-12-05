@@ -41,6 +41,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <main>
         {/* Service detail page using the shared residential-style layout */}
         <ServiceDetail
+          slug={service.slug}
           title={service.title}
           intro={service.intro}
           description={service.description}
