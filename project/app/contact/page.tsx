@@ -21,8 +21,8 @@ export default function Contact() {
     <>
       <Header />
       <main>
-        <section className="hero-image-waiting min-h-[330px] md:min-h-[390px]">
-          <div className="mx-auto flex min-h-[330px] max-w-7xl flex-col justify-center px-5 pb-2 pt-2 text-white md:min-h-[390px] md:px-12">
+        <section className="hero-image-waiting">
+          <div className="mx-auto flex max-w-7xl flex-col items-start px-5 py-16 text-white md:px-12 md:py-20">
             <h1 className="text-4xl font-medium leading-tight md:text-[44px]">Get in touch with our team</h1>
             <p className="mt-5 max-w-5xl text-base leading-7 text-white/90 md:text-lg">
               We&apos;re here to help with your electrical project. Talk to our team about your requirements and we&apos;ll help you find the right next step.
