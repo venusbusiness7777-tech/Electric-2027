@@ -401,14 +401,23 @@ main > section.max-w-7xl {
 }
 
 .service-feature-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.7rem;
   padding-left: 1.25rem;
   color: #475569;
   font-size: 0.95rem;
   line-height: 1.6;
   list-style: disc;
+}
+
+@media (min-width: 768px) {
+  .service-feature-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: 2.5rem;
+  }
 }
 
 .service-feature-list li::marker {

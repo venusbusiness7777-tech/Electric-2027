@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 interface ServiceDetailProps {
+  slug: string
   title: string
   intro: string
   description: string
@@ -10,7 +11,51 @@ interface ServiceDetailProps {
   image: string
 }
 
+const serviceContentImages: Record<string, { src: string; alt: string }> = {
+  'residential-wiring': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fmkvPqk9mHHt8UMI6vvBmSOpUGgXT9.png',
+    alt: 'Electrician testing a wall socket with a multimeter during residential wiring work',
+  },
+  'commercial-installation': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ytdrNjJmMvM11LrAnDqLgUza3Xr61I.png',
+    alt: 'Commercial switchboard panels with circuit breakers and indicator lights, with a power analyser on the floor',
+  },
+  'industrial-electrical-work': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fcml0XAAGSMi3OKpOo3rISjDgUA4Gr.png',
+    alt: 'Linemen working on high-voltage poles beside a transformer at an industrial site',
+  },
+  'maintenance-repair': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-30vTOwOyjOJR6mFxkWvX8JjtqDb8By.png',
+    alt: 'Electrician in a hard hat testing circuits with a multimeter during electrical maintenance',
+  },
+  'turnkey-projects': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-8WtnK6nnMHQXAsqOREd96X8VmTiQ2i.png',
+    alt: 'Control panel with circuit breakers, controllers and network switches mounted on DIN rails',
+  },
+  'safety-compliance': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ibFwLIXQI8IAzmlKm9HdVjWywC8CuJ.png',
+    alt: 'Technician using a thermal camera to inspect PLC equipment and control panel wiring',
+  },
+  'earthing-lightning-protection': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-rC32bKYlpIEdtXGBQekU7VWR20Agrw.png',
+    alt: 'Technician assembling an earthing and lightning protection mast on a rooftop with solar panels',
+  },
+  'fire-protection-services': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-lstbnZYiv63Sg9OLvTzN8En4hdaotd.png',
+    alt: 'Technician fitting a sprinkler head to red fire sprinkler piping beside a fire sprinkler system sign',
+  },
+  'data-cabling': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-maG8a4e9Xbj5EhzRmlqV80vVPLZskP.png',
+    alt: 'Server rack with neatly routed blue network cables and patch panels',
+  },
+  'lt-cable-laying': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-zRKR54gyHXuVE6GjqeZyhfSkMA0qM1.png',
+    alt: 'Orange and yellow power cables laid in a trench by a worker at a site',
+  },
+}
+
 export function ServiceDetail({
+  slug,
   title,
   intro,
   description,
@@ -19,6 +64,8 @@ export function ServiceDetail({
   whyChoose,
   image,
 }: ServiceDetailProps) {
+  const contentImage = serviceContentImages[slug]
+
   return (
     <>
       <section className="service-detail-hero" style={{ backgroundImage: `linear-gradient(90deg, rgb(18 19 35 / 78%), rgb(18 19 35 / 36%)), url("/contractor-working.jpeg")` }}>
@@ -32,7 +79,17 @@ export function ServiceDetail({
 
       <section className="service-content-row mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:px-10 md:py-16">
         <div>
-          <h2 className="text-2xl font-semibold leading-7 text-[#76aa3d] md:max-w-sm">Need help with {title.toLowerCase()}?</h2>
+          {contentImage ? (
+            <img
+              src={contentImage.src}
+              alt={contentImage.alt}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full rounded-lg"
+            />
+          ) : (
+            <h2 className="text-2xl font-semibold leading-7 text-[#76aa3d] md:max-w-sm">Need help with {title.toLowerCase()}?</h2>
+          )}
           <Link href="/contact" className="service-dark-button mt-6 !normal-case">Submit enquiry or book</Link>
         </div>
         <div className="space-y-4 text-[15px] leading-6 text-slate-600 md:text-base">
