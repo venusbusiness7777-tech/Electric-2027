@@ -85,7 +85,7 @@ export function ServiceDetail({
               alt={contentImage.alt}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] w-full rounded-lg object-cover"
+              className="h-auto w-full rounded-lg"
             />
           ) : (
             <h2 className="text-2xl font-semibold leading-7 text-[#76aa3d] md:max-w-sm">Need help with {title.toLowerCase()}?</h2>
