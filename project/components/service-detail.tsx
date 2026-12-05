@@ -40,6 +40,18 @@ const serviceContentImages: Record<string, { src: string; alt: string }> = {
     src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-rC32bKYlpIEdtXGBQekU7VWR20Agrw.png',
     alt: 'Technician assembling an earthing and lightning protection mast on a rooftop with solar panels',
   },
+  'fire-protection-services': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-lstbnZYiv63Sg9OLvTzN8En4hdaotd.png',
+    alt: 'Technician fitting a sprinkler head to red fire sprinkler piping beside a fire sprinkler system sign',
+  },
+  'data-cabling': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-maG8a4e9Xbj5EhzRmlqV80vVPLZskP.png',
+    alt: 'Server rack with neatly routed blue network cables and patch panels',
+  },
+  'lt-cable-laying': {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-zRKR54gyHXuVE6GjqeZyhfSkMA0qM1.png',
+    alt: 'Orange and yellow power cables laid in a trench by a worker at a site',
+  },
 }
 
 export function ServiceDetail({
