@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { EnquiryForm } from '@/components/enquiry-form'
 
 export const metadata = {
   title: 'Contact Omkar Electricals | Electrical Contractor Maharashtra',
@@ -53,6 +54,16 @@ export default function Contact() {
                 <a href="tel:+917721027474" className="rounded-md bg-[#171727] px-7 py-4 font-medium text-white transition hover:bg-[#2a2a3c]">Call or enquire</a>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="bg-white px-5 pb-12 md:px-10 md:pb-16">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="section-title-green text-2xl !font-medium md:text-3xl">Send us an electrical enquiry</h2>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+              Tell us a little about your project and which service you need. Our team will review your enquiry and contact you shortly.
+            </p>
+            <EnquiryForm />
           </div>
         </section>
 
