@@ -1,79 +1,45 @@
 'use client'
 
-import { useRef, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { EnquiryField } from '@/components/enquiry-field'
 import { enquiryServices, validateEnquiry, type EnquiryErrors, type EnquiryValues } from '@/lib/enquiry'
 
 const emptyValues: EnquiryValues = { firstName: '', lastName: '', phone: '', email: '', service: '' }
 
-const FAILURE_MESSAGE = 'We could not send your enquiry. Please try again, or call +91 77210 27474.'
-const NETWORK_FAILURE_MESSAGE = 'Network problem. Check your connection and try again.'
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/panchalviren03@gmail.com'
 
 const inputClass =
   'w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 shadow-sm transition duration-200 focus:border-[#8bc34a] focus:outline-none focus:ring-4 focus:ring-[#8bc34a]/25 aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus:ring-red-600/20'
 
-type SubmitState = { status: 'idle' } | { status: 'submitting' } | { status: 'success' } | { status: 'error'; message: string }
-
 export function EnquiryForm() {
   const [values, setValues] = useState<EnquiryValues>(emptyValues)
   const [errors, setErrors] = useState<EnquiryErrors>({})
-  const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' })
-  const isSubmittingRef = useRef(false)
-  const isSubmitting = submitState.status === 'submitting'
 
   function updateField(name: keyof EnquiryValues, value: string) {
     setValues((current) => ({ ...current, [name]: value }))
     setErrors((current) => ({ ...current, [name]: undefined }))
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (isSubmittingRef.current) return
-
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     const validationErrors = validateEnquiry(values)
     setErrors(validationErrors)
     if (Object.keys(validationErrors).length > 0) {
-      setSubmitState({ status: 'idle' })
-      return
-    }
-
-    const honeypot = String(new FormData(event.currentTarget).get('website') ?? '')
-    isSubmittingRef.current = true
-    setSubmitState({ status: 'submitting' })
-
-    try {
-      const response = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, website: honeypot }),
-      })
-      const result = await response.json().catch(() => null)
-
-      if (response.ok) {
-        setValues(emptyValues)
-        setErrors({})
-        setSubmitState({ status: 'success' })
-        return
-      }
-
-      if (response.status === 400 && result?.errors) {
-        setErrors(result.errors)
-      }
-      setSubmitState({ status: 'error', message: result?.message ?? FAILURE_MESSAGE })
-    } catch {
-      setSubmitState({ status: 'error', message: NETWORK_FAILURE_MESSAGE })
-    } finally {
-      isSubmittingRef.current = false
+      event.preventDefault()
     }
   }
 
   return (
     <form
+      action={FORMSUBMIT_ENDPOINT}
+      method="POST"
       onSubmit={handleSubmit}
       noValidate
       className="corporate-card mt-10 border border-slate-200 p-6 md:p-10"
       aria-labelledby="enquiry-form-title"
     >
+      <input type="hidden" name="_subject" value="New electrical services enquiry" />
+      <input type="hidden" name="_template" value="table" />
+
       <h3 id="enquiry-form-title" className="sr-only">
         Electrical services enquiry form
       </h3>
@@ -176,32 +142,16 @@ export function EnquiryForm() {
       </div>
 
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="_honey">Leave this field empty</label>
+        <input id="_honey" name="_honey" tabIndex={-1} autoComplete="off" />
       </div>
-
-      {submitState.status === 'success' && (
-        <p role="status" className="mt-8 rounded-md border border-[#8bc34a] bg-[#f3f9ea] px-4 py-3 text-sm text-slate-800">
-          Thank you! Your enquiry has been submitted successfully. Our team will contact you shortly.
-        </p>
-      )}
-
-      {submitState.status === 'error' && (
-        <p role="alert" className="mt-8 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {submitState.message || FAILURE_MESSAGE}
-        </p>
-      )}
 
       <div className="mt-8 flex justify-start md:justify-end">
         <button
           type="submit"
-          disabled={isSubmitting}
-          className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#171727] px-8 py-4 font-medium text-white transition hover:bg-[#2a2a3c] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#8bc34a]/40 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#171727] px-8 py-4 font-medium text-white transition hover:bg-[#2a2a3c] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#8bc34a]/40"
         >
-          {isSubmitting && (
-            <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-          )}
-          {isSubmitting ? 'Sending enquiry...' : 'Submit enquiry'}
+          Submit enquiry
         </button>
       </div>
     </form>
