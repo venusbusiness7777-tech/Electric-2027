@@ -101,7 +101,7 @@ export default function AreaOfWork() {
           <div className="mx-auto flex min-h-[310px] max-w-7xl flex-col items-start justify-center px-5 py-14 text-white md:px-10">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-white/80">Omkar Electricals · Maharashtra</p>
             <h1 className="max-w-4xl text-3xl font-medium leading-tight md:text-[42px]">Electrical expertise across every sector</h1>
-            <p className="mt-4 max-w-3xl text-base leading-7 text-white/90 md:text-lg">From institutions and banks to developments and public infrastructure, we deliver dependable electrical solutions built around every project.</p>
+            <p className="mt-4 max-w-3xl text-base leading-normal text-white/90 md:text-lg">From institutions and banks to developments and public infrastructure, we deliver dependable electrical solutions built around every project.</p>
             <Link href="/contact" className="service-green-button mt-6 !text-base !font-medium">Get in touch</Link>
           </div>
         </section>
@@ -114,7 +114,7 @@ export default function AreaOfWork() {
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Area of work</p>
                 <h2 className="mt-3 max-w-sm text-2xl font-semibold leading-tight text-[#76aa3d] md:text-3xl">Supporting the places where people live and work</h2>
               </div>
-              <p className="max-w-3xl text-left text-[15px] leading-7 text-slate-600 md:text-base">Our experience spans industrial facilities, commercial buildings, residential developments, hospitals, educational institutions and more. Across every sector, we focus on safe, reliable workmanship and electrical systems made to last.</p>
+              <p className="max-w-3xl text-left text-[15px] leading-normal text-slate-600 md:text-base">Our experience spans industrial facilities, commercial buildings, residential developments, hospitals, educational institutions and more. Across every sector, we focus on safe, reliable workmanship and electrical systems made to last.</p>
             </div>
 
             <div className="mt-14 border-t border-slate-200">
@@ -125,7 +125,7 @@ export default function AreaOfWork() {
                     <h3 className="mt-3 text-xl font-semibold leading-7 text-[#76aa3d] md:text-2xl">{sector.name}</h3>
                   </div>
                   <div>
-                    <p className="max-w-3xl text-left text-[15px] leading-7 text-slate-600 md:text-base">{sector.description}</p>
+                    <p className="max-w-3xl text-left text-[15px] leading-normal text-slate-600 md:text-base">{sector.description}</p>
                     <p className="mt-8 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Organizations we have worked with</p>
                     <div className="mt-4 flex flex-wrap items-center gap-3">
                       {sector.logos.map((logo) => (

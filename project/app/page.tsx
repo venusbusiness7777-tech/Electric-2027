@@ -78,7 +78,7 @@ export default function Home() {
 
         <section className="bg-white px-5 py-16 text-center md:px-10 md:py-20">
           <div className="mx-auto max-w-7xl">
-            <h2 className="section-title-green text-4xl !font-semibold">Complete electrical solutions</h2>
+            <h2 className="section-title-green text-2xl !font-semibold md:!text-4xl">Complete electrical solutions</h2>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-slate-600 md:text-base">
               From small repairs to complex installations, our team coordinates every detail to deliver safe and reliable electrical work.
             </p>

@@ -32,7 +32,7 @@ export function ServiceDetail({
 
       <section className="service-content-row mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:px-10 md:py-16">
         <div>
-          <h2 className="text-xl font-semibold leading-7 text-[#76aa3d] md:max-w-sm">Need help with {title.toLowerCase()}?</h2>
+          <h2 className="text-2xl font-semibold leading-7 text-[#76aa3d] md:max-w-sm">Need help with {title.toLowerCase()}?</h2>
           <Link href="/contact" className="service-dark-button mt-6">Submit enquiry or book</Link>
         </div>
         <div className="space-y-4 text-[15px] leading-6 text-slate-600 md:text-base">
