@@ -25,18 +25,6 @@ const namePattern = /^\p{L}[\p{L} .'-]{0,49}$/u
 const indianMobilePattern = /^[6-9]\d{9}$/
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const readText = (value: unknown) => (typeof value === 'string' ? value.trim() : '')
-
-export function parseEnquiry(input: Record<string, unknown>): EnquiryValues {
-  return {
-    firstName: readText(input.firstName),
-    lastName: readText(input.lastName),
-    phone: readText(input.phone).replace(/\D/g, ''),
-    email: readText(input.email).toLowerCase(),
-    service: readText(input.service),
-  }
-}
-
 export function validateEnquiry(values: EnquiryValues): EnquiryErrors {
   const errors: EnquiryErrors = {}
 
