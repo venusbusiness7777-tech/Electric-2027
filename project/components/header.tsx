@@ -140,8 +140,8 @@ export function Header() {
                 </Link>
               )
             })}
-            <Link href="/contact" className="corporate-button corporate-button-green mt-3 text-center" onClick={() => setIsOpen(false)}>
-              Contact us today
+            <Link href="/contact" className="corporate-button corporate-button-green mt-3 text-center !normal-case !text-sm !font-medium" onClick={() => setIsOpen(false)}>
+              Contact Us Today
             </Link>
           </div>
         </div>
